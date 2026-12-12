@@ -1,0 +1,34 @@
+# Infrastructure Architecture
+
+## Network Design
+
+- VPC CIDR: 10.0.0.0/16
+- Public subnet: To be finalized
+- Private subnet: To be finalized
+- Availability Zones: Two planned
+
+## Compute
+
+- Amazon EC2 running an Nginx web server.
+
+## Storage
+
+- Amazon EBS for persistent block storage.
+- Amazon EFS for shared file storage.
+- Amazon S3 for object storage.
+
+## Networking and Security
+
+- Internet Gateway.
+- Public and private route tables.
+- Security Groups.
+- IAM permissions.
+
+## Future Extension
+
+- Application Load Balancer.
+- Auto Scaling.
+
+## Cost Considerations
+
+Avoid unnecessary NAT Gateway, Elastic IP, and running-instance charges. Clean up resources after practical testing.
