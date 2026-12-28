@@ -9,6 +9,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./serverless-rest-api
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
