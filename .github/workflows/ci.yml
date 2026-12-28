@@ -1,3 +1,4 @@
+
 name: CI Pipeline
 
 on:
@@ -8,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}/serverless-rest-api
 
     defaults:
       run:
