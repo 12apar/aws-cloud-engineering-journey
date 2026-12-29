@@ -177,3 +177,32 @@ Tested behaviour included CRUD operations, request validation, and duplicate ema
 ---
 
 **Project focus:** Understand backend architecture, API communication, data validation, CRUD operations, testing, and the fundamentals of serverless application deployment.
+
+## Render Deployment
+
+**Deployment platform:** Render  
+**Service URL:** https://aws-cloud-engineering-journey.onrender.com
+
+### Deployment Configuration
+
+- Runtime: Python 3
+- Root Directory: `serverless-rest-api`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Compute: Free instance
+
+### CI/CD Integration
+
+- CI: GitHub Actions
+- Workflow: `.github/workflows/ci.yml`
+- Test command: `pytest`
+- Deployment trigger: After CI Checks Pass
+
+### Deployment Verification
+
+- Homepage: Working
+- Health endpoint: Working
+- Swagger documentation: Working
+- Initial Render deployment: Successful
+- Automated CI-gated deployment: Pending end-to-end verification
+
