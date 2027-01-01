@@ -1,25 +1,4 @@
-import pytest
-
-from fastapi.testclient import TestClient
-from app.main import app
-from app.data import user_repository
-
-
-client = TestClient(app)
-
-
-@pytest.fixture
-def clean_users_db():
-    user_repository.users_db.clear()
-    user_repository.next_user_id = 1
-
-    yield
-
-    user_repository.users_db.clear()
-    user_repository.next_user_id = 1
-
-
-def test_home_endpoint():
+def test_home_endpoint(client):
     response = client.get("/")
 
     assert response.status_code == 200
@@ -30,7 +9,7 @@ def test_home_endpoint():
     }
 
 
-def test_create_user(clean_users_db):
+def test_create_user(client):
     response = client.post(
         "/users/",
         json={
@@ -49,7 +28,7 @@ def test_create_user(clean_users_db):
         "age": 25
     }
     
-def test_duplicate_email(clean_users_db):
+def test_duplicate_email(client):
     user_data = {
         "name": "Test User",
         "email": "test@example.com",
@@ -67,7 +46,7 @@ def test_duplicate_email(clean_users_db):
     }
     
     
-def test_create_user_invalid_data(clean_users_db):
+def test_create_user_invalid_data(client):
     response = client.post(
         "/users/",
         json={
@@ -81,7 +60,7 @@ def test_create_user_invalid_data(clean_users_db):
     
     
     
-def test_get_all_users(clean_users_db):
+def test_get_all_users(client):
     client.post(
         "/users/",
         json={
@@ -99,7 +78,7 @@ def test_get_all_users(clean_users_db):
     
     
     
-def test_get_user_by_id(clean_users_db):
+def test_get_user_by_id(client):
     create_response = client.post(
         "/users/",
         json={
@@ -119,7 +98,7 @@ def test_get_user_by_id(clean_users_db):
     
     
     
-def test_get_nonexistent_user(clean_users_db):
+def test_get_nonexistent_user(client):
     response = client.get("/users/999")
 
     assert response.status_code == 404
@@ -129,7 +108,7 @@ def test_get_nonexistent_user(clean_users_db):
     }
     
 
-def test_update_user(clean_users_db):
+def test_update_user(client):
     create_response = client.post(
         "/users/",
         json={
@@ -158,7 +137,7 @@ def test_update_user(clean_users_db):
     
     
     
-def test_delete_user(clean_users_db):
+def test_delete_user(client):
     create_response = client.post(
         "/users/",
         json={
@@ -180,7 +159,7 @@ def test_delete_user(clean_users_db):
     assert get_response.status_code == 404
     
     
-def test_delete_nonexistent_user(clean_users_db):
+def test_delete_nonexistent_user(client):
     response = client.delete("/users/999")
 
     assert response.status_code == 404
@@ -191,7 +170,7 @@ def test_delete_nonexistent_user(clean_users_db):
     
     
     
-def test_update_user_with_duplicate_email(clean_users_db):
+def test_update_user_with_duplicate_email(client):
     first_user = client.post(
         "/users/",
         json={
@@ -228,7 +207,7 @@ def test_update_user_with_duplicate_email(clean_users_db):
     
     
     
-def test_update_nonexistent_user(clean_users_db):
+def test_update_nonexistent_user(client):
     response = client.put(
         "/users/999",
         json={
